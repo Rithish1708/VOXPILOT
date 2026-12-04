@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply antialiased;
+  }
+  body {
+    @apply bg-navy-950 text-slate-100 font-sans;
+  }
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-navy-900;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-navy-600 rounded-full;
+  }
+}
+
+@layer utilities {
+  .card {
+    @apply bg-navy-900/80 border border-navy-700/60 rounded-2xl shadow-lg shadow-black/20;
+  }
+  .card-hover {
+    @apply transition-all duration-300 hover:border-sky-500/50 hover:shadow-sky-900/20 hover:-translate-y-0.5;
+  }
+  .input-field {
+    @apply w-full bg-navy-800 border border-navy-600 rounded-lg px-3 py-2.5 text-sm text-slate-100
+      placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500/60
+      focus:border-sky-500 transition-colors;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-sky-600 hover:bg-sky-500 text-white
+      font-semibold rounded-lg px-4 py-2.5 text-sm transition-all duration-200
+      active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 bg-navy-700 hover:bg-navy-600 text-slate-100
+      font-medium rounded-lg px-4 py-2.5 text-sm transition-all duration-200
+      active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 bg-red-600 hover:bg-red-500 text-white
+      font-semibold rounded-lg px-4 py-2.5 text-sm transition-all duration-200
+      active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 16px rgba(239, 68, 68, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes listening-glow {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 1.6s cubic-bezier(0.66, 0, 0, 1) infinite;
+}
+
+.animate-fade-up {
+  animation: fade-up 0.4s ease-out both;
+}
+
+.animate-listening {
+  animation: listening-glow 1.2s ease-in-out infinite;
+}

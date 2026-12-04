@@ -1,0 +1,7 @@
+project_id = "voxact"
+
+[functions.device-agent]
+verify_jwt = false
+
+[functions.enqueue-command]
+verify_jwt = false
